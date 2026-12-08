@@ -1,26 +1,40 @@
-[![MasterHead](https://1.bp.blogspot.com/-7A4WynwLsMw/XbBpCXG8fHI/AAAAAAAAMt4/uOa1bpLskYgrwGbllhSu2SDj_Mig8SXJQCLcBGAsYHQ/s1600/2000_600px.gif)](https://rishavchanda.io)
-<h1 align="center">Hi 👋, I'm Abdelrahman Moataz Refaat</h1>
-<h3 align="center">A passionate frontend and backend developer from Eygpt</h3>
-<img align="right" alt="Coding" width="400" src="https://i.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.webp">
+# Abdelrahman Moataz
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=abdelrahman-moataz&label=Profile%20views&color=0e75b6&style=flat" alt="abdelrahman-moataz" /> </p>
+Workforce (WFM) planner by day, Flutter developer the rest of the time. I build apps that run on Android and the web from one Dart codebase, and I keep them running: most of the projects below have a live link.
 
-- 🔭 I’m currently working on **E-commerce App and sql App**
+Based in 6th of October City, Egypt.
 
-- 🌱 I’m currently learning **javaScript**
+## What I build with
 
-- 💬 Ask me about **android, IOS**
+Flutter and Dart, Firebase (Auth, Firestore, Hosting), Supabase, REST APIs, LLM APIs (Gemini, Groq, OpenRouter) for AI features, GitHub Actions and Pages. Enough React and TypeScript for the web side.
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/abdelrahman moataz" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="abdelrahman moataz" height="30" width="40" /></a>
-</p>
+## Projects
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://developer.android.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original-wordmark.svg" alt="android" width="40" height="40"/> </a> <a href="https://dart.dev" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/dartlang/dartlang-icon.svg" alt="dart" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> <a href="https://firebase.google.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/firebase/firebase-icon.svg" alt="firebase" width="40" height="40"/> </a> <a href="https://flutter.dev" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/flutterio/flutterio-icon.svg" alt="flutter" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://www.adobe.com/in/products/illustrator.html" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/adobe_illustrator/adobe_illustrator-icon.svg" alt="illustrator" width="40" height="40"/> </a> <a href="https://www.photoshop.com/en" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/photoshop/photoshop-line.svg" alt="photoshop" width="40" height="40"/> </a> <a href="https://postman.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="postman" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://www.sqlite.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/sqlite/sqlite-icon.svg" alt="sqlite" width="40" height="40"/> </a> <a href="https://www.adobe.com/products/xd.html" target="_blank" rel="noreferrer"> <img src="https://cdn.worldvectorlogo.com/logos/adobe-xd.svg" alt="xd" width="40" height="40"/> </a> </p>
+### EggQuest: an arcade game for Android and the browser
+A flappy-style game in Flutter. 30 levels across three worlds, drifting pipes and wind, an egg economy where eggs buy birds with real perks, plus endless and daily-challenge modes. Progress saves on the device, no account needed.
 
-<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=abdelrahman-moataz&show_icons=true&locale=en&layout=compact" alt="abdelrahman-moataz" /></p>
+[Play in the browser](https://abdelrahman-moataz.github.io/EggFlap-Level-Journey/) · [Android APK](https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey/releases/download/latest-apk/eggflap.apk) · [Code](https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey)
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=abdelrahman-moataz&show_icons=true&locale=en" alt="abdelrahman-moataz" /></p>
+### KnowOthers: rate the people you actually know
+A Flutter and Firebase app for rating people you know in real life. Nearby discovery by distance, a mutual "I know them" request before anyone can rate, groups with invite codes, a weekly trust board, QR profile sharing, report and block. Runs on Android and the web.
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=abdelrahman-moataz&" alt="abdelrahman-moataz" /></p>
+[Web app](https://b-fh-bbc87.web.app) · [Code](https://github.com/Abdelrahman-Moataz/KnowOthers)
+
+### SeedRoad: turn a rough idea into a plan
+A Flutter app that does something with an idea instead of just storing it. An AI check scores it, names competitors and risks and suggests a cheap experiment, then it generates the tasks, tracks the stages from seed to launch, and exports PDF and Excel. Supabase handles auth and sync; the AI layer is a Supabase edge function with Gemini, Groq and OpenRouter behind it.
+
+[Web app](https://abdelrahman-moataz.github.io/Ideaforge/) · [Android APK](https://github.com/Abdelrahman-Moataz/Ideaforge/releases/download/latest-apk/ideaforge.apk) · [Code](https://github.com/Abdelrahman-Moataz/Ideaforge)
+
+### OmniAgent: a chat assistant that remembers
+React and TypeScript over Gemini and Firebase. It pulls preferences and places out of conversations, keeps a visual memory of photos you upload, and maps your interests in a D3 view.
+
+[Live app](https://personal-intelligence-chi.vercel.app) · [Code](https://github.com/Abdelrahman-Moataz/Personal-Intelligence)
+
+### Kitit: restaurant discovery and booking
+A Flutter app for finding and booking restaurants: onboarding, auth, search and filters, saved places, reservations. Built with BLoC and clean architecture.
+
+[Code](https://github.com/Abdelrahman-Moataz/kitit_app)
+
+## Elsewhere
+
+[Portfolio](https://abdelrahman-moataz.github.io/Portofolio/) · [LinkedIn](https://www.linkedin.com/in/abdelrahman-moataz-704315105) · [Email](mailto:Abdelrahman.MoatazRefaat@gmail.com)
