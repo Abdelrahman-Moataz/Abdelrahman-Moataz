@@ -54,6 +54,6 @@ A Flutter app for finding and booking restaurants: onboarding, auth, search and 
 
 [Code](https://github.com/Abdelrahman-Moataz/kitit_app)
 
-## Elsewhere
+## <img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f310.svg" alt="" width="22" height="22" /> Find me online
 
 [Portfolio](https://abdelrahman-moataz.github.io/Portofolio/) · [LinkedIn](https://www.linkedin.com/in/abdelrahman-moataz-704315105) · [Email](mailto:Abdelrahman.MoatazRefaat@gmail.com)
