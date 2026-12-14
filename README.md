@@ -20,11 +20,11 @@ Flutter and Dart, Firebase (Auth, Firestore, Hosting), Supabase, REST APIs, WooC
 
 ### EggQuest: an arcade game for Android and the browser
 
-A flappy-style game in Flutter. 130 levels across sixteen places, drifting pipes and wind, an egg economy where eggs buy eight birds with real perks, plus endless and daily-challenge modes. Progress saves on the device, no account needed.
+A flappy-style game in Flutter. 200 levels, fifteen birds that each change how you fly, and three mini-games that open as you climb: Night Run, Block Puzzle and Egg Sort. Progress saves on the device, no account needed.
 
 [Play in the browser](https://abdelrahman-moataz.github.io/EggFlap-Level-Journey/) · [Android APK](https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey/releases/download/latest-apk/eggflap.apk) · [Code](https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey)
 
-<img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/4-game.png" alt="EggQuest gameplay" width="180" /> <img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/7-roster.png" alt="EggQuest: the eight birds in the Aviary" width="180" />
+<img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/4-game.png" alt="EggQuest gameplay" width="180" /> <img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/7-roster.png" alt="EggQuest: the bird roster in the Aviary" width="180" />
 
 ### KnowOthers: rate the people you actually know
 
