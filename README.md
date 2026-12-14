@@ -20,7 +20,7 @@ Flutter and Dart, Firebase (Auth, Firestore, Hosting), Supabase, REST APIs, WooC
 
 ### EggQuest: an arcade game for Android and the browser
 
-A flappy-style game in Flutter. 30 levels across three worlds, drifting pipes and wind, an egg economy where eggs buy birds with real perks, plus endless and daily-challenge modes. Progress saves on the device, no account needed.
+A flappy-style game in Flutter. 130 levels across sixteen places, drifting pipes and wind, an egg economy where eggs buy eight birds with real perks, plus endless and daily-challenge modes. Progress saves on the device, no account needed.
 
 [Play in the browser](https://abdelrahman-moataz.github.io/EggFlap-Level-Journey/) · [Android APK](https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey/releases/download/latest-apk/eggflap.apk) · [Code](https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey)
 
