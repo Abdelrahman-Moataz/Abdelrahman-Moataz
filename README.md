@@ -24,7 +24,7 @@ A flappy-style game in Flutter. 130 levels across sixteen places, drifting pipes
 
 [Play in the browser](https://abdelrahman-moataz.github.io/EggFlap-Level-Journey/) · [Android APK](https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey/releases/download/latest-apk/eggflap.apk) · [Code](https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey)
 
-<img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/4-game.png" alt="EggQuest gameplay" width="180" />
+<img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/4-game.png" alt="EggQuest gameplay" width="180" /> <img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/7-roster.png" alt="EggQuest: the eight birds in the Aviary" width="180" />
 
 ### KnowOthers: rate the people you actually know
 
