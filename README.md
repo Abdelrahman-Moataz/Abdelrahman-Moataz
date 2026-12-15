@@ -18,6 +18,14 @@ Flutter and Dart, Firebase (Auth, Firestore, Hosting), Supabase, REST APIs, WooC
 
 ## Projects
 
+### Hams: bedtime stories, read to you
+
+A Flutter app with 40 short stories, 20 in Arabic and 20 in English, across five themes: rain and winter, sea and waves, desert and stars, home and old streets, travel and trains. Six narrator voices, each with its own set, an ambient bed under the reading, and a player that downloads on first play. Free, no ads, no signup.
+
+[Web app](https://abdelrahman-moataz.github.io/Hams/) · [Android APK](https://github.com/Abdelrahman-Moataz/Hams/releases/tag/apk-1.0.4-2008) · [Code](https://github.com/Abdelrahman-Moataz/Hams)
+
+<img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/Hams/main/docs/screenshots/story-ar.png" alt="A story playing in Hams: the night scene, the story title and the first lines" width="240" />
+
 ### EggQuest: an arcade game for Android and the browser
 
 A flappy-style game in Flutter. 200 levels, fifteen birds that each change how you fly, and three mini-games that open as you climb: Night Run, Block Puzzle and Egg Sort. Progress saves on the device, no account needed.
