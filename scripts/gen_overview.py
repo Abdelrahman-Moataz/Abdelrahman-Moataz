@@ -66,8 +66,8 @@ def contributions():
         d = datetime.strptime(date, "%Y-%m-%d")
         col = (d - first).days // 7
         row = (d.weekday() + 1) % 7  # Monday=0 -> row 1, Sunday=6 -> row 0
-        out.append((col, row, level, counts.get((col, row), 0)))
-    total = sum(c[3] for c in out)
+        out.append((date, col, row, level, counts.get((col, row), 0)))
+    total = sum(c[4] for c in out)
     return out, total
 
 
@@ -77,74 +77,114 @@ def repos():
 
 
 def snake_svg(cells, total):
-    cell, gap = 11, 3
+    """Contribution grid from 1 October 2026, with a gold snake crossing it."""
+    from datetime import datetime as _dt, timedelta
+
+    window_start = _dt(2026, 10, 1)
+    first_sunday = window_start - timedelta(days=(window_start.weekday() + 1) % 7)
+    kept = []
+    for date, _c, _r, level, count in cells:
+        d = _dt.strptime(date, "%Y-%m-%d")
+        if d < first_sunday:
+            continue
+        col = (d - first_sunday).days // 7
+        row = (d.weekday() + 1) % 7
+        kept.append((col, row, level, count, d))
+    if not kept:
+        raise SystemExit("no cells inside the snake window")
+
+    cell, gap = 34, 8
     step = cell + gap
-    padx, pady = 14, 12
-    cols = max(c[0] for c in cells) + 1
+    padx, pady, padtop = 26, 40, 26
+    cols = max(c[0] for c in kept) + 1
     rows = 7
     width = padx * 2 + cols * step - gap
-    height = pady * 2 + rows * step - gap
+    height = padtop + pady + rows * step - gap
     lead = step
     total_len = lead + (cols - 1) * rows * step + (rows - 1) * step
-    dur = 13.0
+    dur = 11.0
 
-    palette = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+    greens = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
     rects = []
-    for col, row, level, _n in cells:
+    for col, row, level, _n, _d in kept:
         x = padx + col * step
-        y = pady + row * step
+        y = padtop + row * step
         if level == 0:
-            rects.append('<rect x="%d" y="%d" width="%d" height="%d" rx="2.5" fill="%s"/>'
-                         % (x, y, cell, cell, palette[0]))
+            rects.append('<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="%s"/>'
+                         % (x, y, cell, cell, greens[0]))
             continue
         dist = lead + col * rows * step + (row * step if col % 2 == 0 else (rows - 1 - row) * step)
         te = min(max(dist / total_len, 0.001), 0.985)
         te2 = min(te + 0.006, 0.996)
         rects.append(
-            '<rect x="%d" y="%d" width="%d" height="%d" rx="2.5" fill="%s">'
+            '<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="%s">'
             '<animate attributeName="opacity" dur="%.1fs" repeatCount="indefinite" '
             'keyTimes="0;%.4f;%.4f;0.997;1" values="1;1;0;0;1"/></rect>'
-            % (x, y, cell, cell, palette[level], dur, te, te2))
+            % (x, y, cell, cell, greens[level], dur, te, te2))
 
-    # serpentine path the head follows
-    pts = []
-    start_x = padx - step
-    y0 = pady + cell / 2.0
-    pts.append((start_x, y0))
+    # month labels above the columns
+    labels = []
+    for month in (10, 11, 12):
+        d = _dt(2026, month, 1)
+        col = (d - first_sunday).days // 7
+        if 0 <= col < cols:
+            labels.append('<text x="%d" y="%d" font-family="%s" font-size="13" fill="#5b7089">%s</text>'
+                          % (padx + col * step, padtop - 12, FONT, d.strftime("%b")))
+
+    # serpentine path the snake follows
+    pts = [(padx - step, padtop + cell / 2.0)]
     for col in range(cols):
         x = padx + col * step + cell / 2.0
-        pts.append((x, y0))
+        pts.append((x, padtop + cell / 2.0))
         end_row = rows - 1 if col % 2 == 0 else 0
-        pts.append((x, y0 + end_row * step))
+        pts.append((x, padtop + cell / 2.0 + end_row * step))
         if col < cols - 1:
-            pts.append((padx + (col + 1) * step + cell / 2.0, y0 + end_row * step))
+            pts.append((padx + (col + 1) * step + cell / 2.0, padtop + cell / 2.0 + end_row * step))
     path = "M %.1f %.1f " % pts[0] + " ".join("L %.1f %.1f" % p for p in pts[1:])
 
-    tail = "".join(
-        '<circle r="%.1f" fill="#2ea043" opacity="%.2f">'
-        '<animateMotion dur="%.1fs" begin="%.2fs" repeatCount="indefinite" path="%s"/></circle>'
-        % (4.2 - i * 0.25, 0.9 - i * 0.08, dur, 0.035 * (i + 1), path)
-        for i in range(9))
+    gold, gold_dark = "#ffb454", "#d98a2b"
+    body = []
+    segments = 30
+    for i in range(segments):
+        r = 12.8 - i * 0.36
+        if r < 2.4:
+            break
+        colour = gold if (i // 2) % 2 == 0 else gold_dark
+        body.append(
+            '<circle r="%.1f" fill="%s" opacity="%.2f">'
+            '<animateMotion dur="%.1fs" begin="%.3fs" repeatCount="indefinite" path="%s"/></circle>'
+            % (r, colour, 0.98 - i * 0.012, dur, 0.019 * (i + 1), path))
+
+    head = (
+        '<g>'
+        '<animateMotion dur="%.1fs" repeatCount="indefinite" rotate="auto" path="%s"/>'
+        '<ellipse cx="1" cy="0" rx="15.5" ry="11.5" fill="%s"/>'
+        '<ellipse cx="7" cy="0" rx="9" ry="7" fill="%s"/>'
+        '<circle cx="6" cy="-4.8" r="3.2" fill="#fff6e2"/>'
+        '<circle cx="6.6" cy="-4.8" r="1.7" fill="#1a1208"/>'
+        '<circle cx="6" cy="4.8" r="3.2" fill="#fff6e2"/>'
+        '<circle cx="6.6" cy="4.8" r="1.7" fill="#1a1208"/>'
+        '<path d="M15 0 L23 0" stroke="#ff7a59" stroke-width="2.1" stroke-linecap="round" fill="none"/>'
+        '<path d="M23 0 L31 -4.5 M23 0 L31 4.5" stroke="#ff7a59" stroke-width="1.8" stroke-linecap="round" fill="none">'
+        '<animate attributeName="opacity" values="1;1;0.15;0.15;1" keyTimes="0;0.42;0.46;0.86;0.9" dur="1.6s" repeatCount="indefinite"/>'
+        '</path>'
+        '</g>' % (dur, path, gold_dark, gold))
 
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" '
-        'role="img" aria-label="A snake eating %s contribution squares, %s contributions in the last year">'
+        'role="img" aria-label="A gold snake crossing my GitHub contribution grid from 1 October 2026 and eating the squares">'
         '<title>Contribution snake</title>'
-        '<desc>%s contributions in the last year. The snake crosses the calendar and eats each square, then starts again.</desc>'
-        '<rect width="%d" height="%d" rx="12" fill="#0d1117"/>'
-        '%s'
-        '<g><circle r="7" fill="#39d353" opacity="0.22"/><circle r="4.4" fill="#39d353"/>'
-        '<circle cx="-1.5" cy="-1.3" r="0.9" fill="#0d1117"/><circle cx="1.5" cy="-1.3" r="0.9" fill="#0d1117"/>'
-        '<animateMotion dur="%.1fs" repeatCount="indefinite" path="%s"/></g>'
-        '%s'
-        '</svg>'
-        % (width, height, width, height, LOGIN, "{:,}".format(total), "{:,}".format(total),
-           width, height, "".join(rects), dur, path, tail)
-    )
+        '<desc>A gold snake crosses my contribution grid for October to December 2026 and eats each square as it passes, then starts again.</desc>'
+        '<rect width="%d" height="%d" rx="14" fill="#0d1117"/>'
+        '%s%s'
+        '<g font-family="%s">%s</g>'
+        '%s</svg>'
+        % (width, height, width, height, width, height, "".join(rects), "", MONO,
+           "".join(labels), head + "".join(body)))
 
 
 def metrics_svg(rep, total_contrib, cells):
-    active = sum(1 for c in cells if c[2] > 0)
+    active = sum(1 for c in cells if c[3] > 0)
     langs = {}
     for r in rep:
         if r.get("language"):

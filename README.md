@@ -73,10 +73,10 @@ Flutter and Dart for the apps. Firebase for auth, Firestore and hosting on some 
 ## Contributions
 
 <p align="center">
-  <img src="assets/snake.svg" alt="A snake crossing my GitHub contribution calendar and eating the squares, 1,361 contributions in the last year" />
+  <img src="assets/snake.svg" alt="A gold snake crossing my GitHub contribution grid from 1 October 2026 and eating the squares as it passes" />
 </p>
 
-<sub>Every square is a day in the last year and the snake eats them once per loop. GitHub Actions rebuilds the grid every night, so it always shows the current year. If the animation does not load, the squares still show the year and the card at the top carries today's counts.</sub>
+<sub>Every square is a day since 1 October 2026 and the gold snake eats them once per loop. GitHub Actions rebuilds the grid every night, so it always runs up to today. If the animation does not load, the squares still show the days and the card at the top carries today's counts.</sub>
 
 ## Recently shipped
 
