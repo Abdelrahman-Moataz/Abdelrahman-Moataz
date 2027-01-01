@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the animated overview assets for the profile README.
 
-Writes assets/snake.svg (contribution grid plus a snake that eats it) and
-assets/metrics.svg (live counts). Standard library only, so the workflow
+Writes assets/snake.svg (contribution grid plus a snake that eats it),
+assets/activity.svg (the plain contribution calendar) and assets/metrics.svg
+(live counts). Standard library only, so the workflow
 needs nothing installed. Data comes from the public GitHub contribution
 calendar and the REST API.
 """
@@ -243,15 +244,109 @@ def metrics_svg(rep, total_contrib, cells):
     )
 
 
+def activity_svg(cells, total):
+    """The real contribution calendar: one square per day, shaded by count."""
+    from datetime import datetime as _dt
+
+    if not cells:
+        raise SystemExit("no contribution cells for the calendar")
+
+    cols = max(c[1] for c in cells) + 1
+    step, cell = 16, 12
+    x0, y0 = 64, 96
+    width, height = 1200, 292
+    greens = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+
+    squares = []
+    for date, col, row, level, count in cells:
+        squares.append(
+            '<rect x="%d" y="%d" width="%d" height="%d" rx="3" fill="%s">'
+            '<title>%s: %d contribution%s</title></rect>'
+            % (x0 + col * step, y0 + row * step, cell, cell, greens[min(level, 4)],
+               date, count, "" if count == 1 else "s"))
+
+    months, seen = [], set()
+    for date, col, row, level, count in sorted(cells):
+        d = _dt.strptime(date, "%Y-%m-%d")
+        if d.day <= 7 and d.month not in seen:
+            seen.add(d.month)
+            months.append('<text x="%d" y="%d" font-family="%s" font-size="11.5" fill="#5b7089">%s</text>'
+                          % (x0 + col * step, y0 - 12, FONT, d.strftime("%b")))
+
+    weekdays = []
+    for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        weekdays.append('<text x="%d" y="%d" text-anchor="end" font-family="%s" font-size="11.5" '
+                        'fill="#5b7089">%s</text>'
+                        % (x0 - 10, y0 + row * step + cell - 1, FONT, name))
+
+    active = sorted(_dt.strptime(c[0], "%Y-%m-%d") for c in cells if c[4] > 0)
+    streak = longest = 0
+    prev = None
+    for d in active:
+        streak = streak + 1 if prev is not None and (d - prev).days == 1 else 1
+        longest = max(longest, streak)
+        prev = d
+    best = max(cells, key=lambda c: c[4])
+    stats = [
+        ("{:,}".format(sum(c[4] for c in cells)), "contributions"),
+        ("%d" % len(active), "active days"),
+        ("%d" % longest, "longest streak"),
+        ("%d" % best[4], "best day, " + _dt.strptime(best[0], "%Y-%m-%d").strftime("%-d %b")),
+    ]
+    blocks = []
+    for i, (val, label) in enumerate(stats):
+        bx, by = 944 + (i % 2) * 116, 118 + (i // 2) * 64
+        blocks.append('<text x="%d" y="%d" font-family="%s" font-size="27" font-weight="700" '
+                      'fill="#e6edf3">%s</text>' % (bx, by, FONT, val))
+        blocks.append('<text x="%d" y="%d" font-family="%s" font-size="11.5" fill="#7d8fa9">%s</text>'
+                      % (bx, by + 18, FONT, label))
+
+    legend = ['<text x="%d" y="%d" font-family="%s" font-size="11.5" fill="#5b7089">Less</text>'
+              % (x0, y0 + 7 * step + 14, FONT)]
+    lx = x0 + 38
+    for shade in greens:
+        legend.append('<rect x="%d" y="%d" width="12" height="12" rx="3" fill="%s"/>'
+                      % (lx, y0 + 7 * step + 4, shade))
+        lx += 17
+    legend.append('<text x="%d" y="%d" font-family="%s" font-size="11.5" fill="#5b7089">More</text>'
+                  % (lx + 4, y0 + 7 * step + 14, FONT))
+
+    first = min(c[0] for c in cells)
+    last = max(c[0] for c in cells)
+    span = "%s \u2013 %s" % (_dt.strptime(first, "%Y-%m-%d").strftime("%-d %b %Y"),
+                              _dt.strptime(last, "%Y-%m-%d").strftime("%-d %b %Y"))
+
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" '
+        'role="img" aria-label="Contribution calendar from %s: %s contributions on %d active days">'
+        '<title>Contribution calendar</title>'
+        '<desc>One square per day for the last year. The darker the square, the more contributions landed that day.</desc>'
+        '<rect width="%d" height="%d" rx="14" fill="#0d1117"/>'
+        '<text x="64" y="44" font-family="%s" font-size="12.5" fill="#5b7089" letter-spacing="2">'
+        'CONTRIBUTION CALENDAR</text>'
+        '<text x="1144" y="44" text-anchor="end" font-family="%s" font-size="12.5" fill="#3f5570">%s</text>'
+        '<line x1="64" y1="62" x2="1144" y2="62" stroke="#1b2430"/>'
+        '<g font-family="%s">%s%s</g>'
+        '%s%s%s'
+        '<text x="64" y="262" font-family="%s" font-size="12" fill="#5b7089">'
+        'Every square is one day. The darker the square, the more contributions landed that day.</text>'
+        '</svg>'
+        % (width, height, width, height, first, "{:,}".format(sum(c[4] for c in cells)), len(active),
+           width, height, MONO, MONO, span, FONT, "".join(squares), "".join(months) + "".join(weekdays),
+           "".join(blocks), "", "".join(legend), FONT))
+
+
 def main():
     cells, total = contributions()
     rep = repos()
     os.makedirs("assets", exist_ok=True)
     with open("assets/snake.svg", "w", encoding="utf-8") as f:
         f.write(snake_svg(cells, total))
+    with open("assets/activity.svg", "w", encoding="utf-8") as f:
+        f.write(activity_svg(cells, total))
     with open("assets/metrics.svg", "w", encoding="utf-8") as f:
         f.write(metrics_svg(rep, total, cells))
-    print("snake.svg and metrics.svg written: %d cells, %s contributions, %d repos"
+    print("snake.svg, activity.svg and metrics.svg written: %d cells, %s contributions, %d repos"
           % (len(cells), "{:,}".format(total), len(rep)))
 
 
