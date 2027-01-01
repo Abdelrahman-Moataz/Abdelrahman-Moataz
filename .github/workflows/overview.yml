@@ -2,6 +2,7 @@ name: Overview assets
 
 # Rebuilds the two animated assets the profile README points at:
 #   assets/snake.svg    the contribution grid with a snake eating it
+#   assets/activity.svg the plain contribution calendar for the last year
 #   assets/metrics.svg  the live counts card
 # Runs once a day, on demand, and whenever the generator itself changes.
 
@@ -33,7 +34,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate the snake and the metrics card
+      - name: Generate the snake, the calendar and the metrics card
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_LOGIN: ${{ github.repository_owner }}
@@ -43,7 +44,7 @@ jobs:
         run: |
           git config user.name "Abdelrahman Moataz"
           git config user.email "71613691+Abdelrahman-Moataz@users.noreply.github.com"
-          git add assets/snake.svg assets/metrics.svg
+          git add assets/snake.svg assets/activity.svg assets/metrics.svg
           if git diff --cached --quiet; then
             echo "nothing changed today"
             exit 0

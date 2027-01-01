@@ -15,13 +15,13 @@
   <img src="https://img.shields.io/badge/Web-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web"/>
 </p>
 
-**TL;DR:** every app below is one Dart codebase built twice, an Android build and a web build, and each one is online right now: ten of them open from this page with a single tap.
+**TL;DR:** every app below is one Dart codebase built twice, an Android build and a web build. Nine of the ten open in a browser from this page; the tenth, Bashraf, is an Android app.
 
-* [Hams](https://abdelrahman-moataz.github.io/Hams/): bedtime stories in Arabic and English, narrated, downloaded on first play.
-* [EggQuest](https://abdelrahman-moataz.github.io/EggFlap-Level-Journey/): a 200-level arcade game, in the browser and on Android.
-* [KnowOthers](https://b-fh-bbc87.web.app): rating the people you actually know.
-* [SeedRoad](https://abdelrahman-moataz.github.io/Ideaforge/): a rough idea turned into a checked plan, with tasks.
-* [Tarot](https://abdelrahman-moataz.github.io/Tarot/): a 78-card deck with Egyptian Arabic readings.
+* [Hams](https://abdelrahman-moataz.github.io/Hams/): a bedtime story in one tap, read aloud in Arabic or English.
+* [EggQuest](https://abdelrahman-moataz.github.io/EggFlap-Level-Journey/): 200 levels of flappy, playable in the browser with no account.
+* [SeedRoad](https://abdelrahman-moataz.github.io/Ideaforge/): the weak parts of an idea, named before you build it.
+* [Qataf](https://abdelrahman-moataz.github.io/qataf/): a link in, an Excel table out.
+* [Tarot](https://abdelrahman-moataz.github.io/Tarot/): a 78-card deck read in Egyptian Arabic.
 
 ---
 
@@ -76,92 +76,116 @@ I build apps that go to Android and the browser from the same code, and I keep t
 
 ---
 
+## ⭐ Featured: EggQuest
+
+**A flappy-style game that keeps handing you a reason to play one more level.** Two hundred levels across twenty-three places, each with its own sky, ground and pipes, from Spring Bloom to a sea of cloud. Pipes start moving at level 11, and from level 31 every place pushes back in its own way: rising columns lift you, desert thermals pulse, Storm Reach throws lightning.
+
+Eggs you collect buy the fifteen birds in the aviary, and each one changes how you fly: a slower fall, a wider gap, an egg magnet, a smaller hitbox. A three-lane night racer opens at level 70 and an 8x8 block puzzle at level 100, and the eggs you win there spend in the same shop.
+
+| The tour map | In a level | The aviary |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/live-levels.png" width="210" alt="EggQuest: the tour map, one page per place"/> | <img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/live-game.png" width="210" alt="EggQuest: a level in play"/> | <img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/live-roster.png" width="210" alt="EggQuest: the aviary, with the roster of birds"/> |
+
+Three stars a level, a daily challenge that is the same run for everyone, an endless mode, and progress saved on the device. No account, no login, no network needed to play.
+
+**[Play it in the browser](https://abdelrahman-moataz.github.io/EggFlap-Level-Journey/)** · **[Android APK](https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey/releases/download/latest-apk/eggflap.apk)** · **[Source](https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey)**
+
+---
+
 ## 🚀 Apps
+
+9 apps and a staffing tool. The screenshot in each card is that app running, and the link under it goes to the app itself.
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <a href="https://abdelrahman-moataz.github.io/Hams/"><img src="https://img.shields.io/badge/Hams-Web-2ea043?style=for-the-badge&logo=flutter&logoColor=white" alt="Hams"/></a><br/>
-      <sub><b>Forty bedtime stories, twenty Arabic and twenty English, six narrators.</b></sub><br/>
-      <sub><a href="https://github.com/Abdelrahman-Moataz/Hams/releases/latest">APK</a> · <a href="https://github.com/Abdelrahman-Moataz/Hams">Code</a></sub>
+    <td align="center" width="50%" valign="top">
+      <a href="https://abdelrahman-moataz.github.io/Hams/"><img src="assets/apps/hams.png" width="200" alt="Hams: a bedtime story playing at night, the title and the first lines in Arabic"/></a><br/>
+      <b>Hams</b> &middot; <sub>Web &middot; APK</sub><br/>
+      <sub>A story at bedtime in one tap, read aloud in Arabic or English while you leave the room.</sub><br/>
+      <sub><a href="https://github.com/Abdelrahman-Moataz/Hams/releases/latest">APK</a> &middot; <a href="https://github.com/Abdelrahman-Moataz/Hams">Code</a></sub>
     </td>
-    <td align="center" width="50%">
-      <a href="https://abdelrahman-moataz.github.io/EggFlap-Level-Journey/"><img src="https://img.shields.io/badge/EggQuest-Play-f9a825?style=for-the-badge&logo=flutter&logoColor=white" alt="EggQuest"/></a><br/>
-      <sub><b>200 levels, fifteen birds that change how you fly, mini-games as you climb.</b></sub><br/>
-      <sub><a href="https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey/releases/download/latest-apk/eggflap.apk">APK</a> · <a href="https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey">Code</a></sub>
+    <td align="center" width="50%" valign="top">
+      <a href="https://abdelrahman-moataz.github.io/EggFlap-Level-Journey/"><img src="assets/apps/eggquest.png" width="200" alt="EggQuest: a level in play, the bird between green pipes with the score at the top"/></a><br/>
+      <b>EggQuest</b> &middot; <sub>Play &middot; APK</sub><br/>
+      <sub>Five spare minutes, one tap to flap: 200 levels that get harder without ever asking you to sign up.</sub><br/>
+      <sub><a href="https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey/releases/download/latest-apk/eggflap.apk">APK</a> &middot; <a href="https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey">Code</a></sub>
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <a href="https://b-fh-bbc87.web.app"><img src="https://img.shields.io/badge/KnowOthers-Web-6C63FF?style=for-the-badge&logo=firebase&logoColor=white" alt="KnowOthers"/></a><br/>
-      <sub><b>Rating the people you actually know, not strangers.</b></sub><br/>
+    <td align="center" width="50%" valign="top">
+      <a href="https://abdelrahman-moataz.github.io/Ideaforge/"><img src="assets/apps/seedroad.png" width="200" alt="SeedRoad: an idea check scoring a marketplace idea, with the weak parts named"/></a><br/>
+      <b>SeedRoad</b> &middot; <sub>Web &middot; APK</sub><br/>
+      <sub>Type the messy version of your idea and find out what is weak about it before you spend a week building.</sub><br/>
+      <sub><a href="https://github.com/Abdelrahman-Moataz/Ideaforge/releases/download/latest-apk/ideaforge.apk">APK</a> &middot; <a href="https://github.com/Abdelrahman-Moataz/Ideaforge">Code</a></sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <a href="https://b-fh-bbc87.web.app"><img src="assets/apps/knowothers.png" width="200" alt="KnowOthers: a searchable list of people with star ratings"/></a><br/>
+      <b>KnowOthers</b> &middot; <sub>Web</sub><br/>
+      <sub>Rate the people you actually know, not strangers, and see how the people you trust score them.</sub><br/>
       <sub><a href="https://github.com/Abdelrahman-Moataz/KnowOthers">Code</a></sub>
     </td>
-    <td align="center" width="50%">
-      <a href="https://abdelrahman-moataz.github.io/Ideaforge/"><img src="https://img.shields.io/badge/SeedRoad-Web-0ea5e9?style=for-the-badge&logo=supabase&logoColor=white" alt="SeedRoad"/></a><br/>
-      <sub><b>A rough idea turned into a checked plan with tasks and stages.</b></sub><br/>
-      <sub><a href="https://github.com/Abdelrahman-Moataz/Ideaforge/releases/download/latest-apk/ideaforge.apk">APK</a> · <a href="https://github.com/Abdelrahman-Moataz/Ideaforge">Code</a></sub>
+  </tr>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <a href="https://abdelrahman-moataz.github.io/fahem/"><img src="assets/apps/fahem.png" width="200" alt="Fahem: today's situation in Egyptian Arabic with three replies to choose from"/></a><br/>
+      <b>Fahem</b> &middot; <sub>Web &middot; APK</sub><br/>
+      <sub>Read what a situation actually means before you answer: three replies, and what each one costs you.</sub><br/>
+      <sub><a href="https://github.com/Abdelrahman-Moataz/fahem/releases/latest">APK</a> &middot; <a href="https://github.com/Abdelrahman-Moataz/fahem">Code</a></sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <a href="https://abdelrahman-moataz.github.io/qataf/"><img src="assets/apps/qataf.png" width="200" alt="Qataf: a link or a phrase going in, and the columns and pages of the table coming out"/></a><br/>
+      <b>Qataf</b> &middot; <sub>Web</sub><br/>
+      <sub>Paste a link or a search phrase and get an editable Excel table of the listings, instead of copying rows by hand.</sub><br/>
+      <sub><a href="https://github.com/Abdelrahman-Moataz/qataf">Code</a></sub>
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <a href="https://personal-intelligence-chi.vercel.app"><img src="https://img.shields.io/badge/OmniAgent-Live-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="OmniAgent"/></a><br/>
-      <sub><b>React and Gemini with a memory of your photos and a map of your interests.</b></sub><br/>
-      <sub><a href="https://github.com/Abdelrahman-Moataz/Personal-Intelligence">Code</a></sub>
+    <td align="center" width="50%" valign="top">
+      <a href="https://abdelrahman-moataz.github.io/Tarot/"><img src="assets/apps/tarot.png" width="200" alt="Tarot: the deck's home screen in Arabic, with the spread you can ask for"/></a><br/>
+      <b>Tarot</b> &middot; <sub>Web &middot; APK</sub><br/>
+      <sub>Draw a spread and get the reading in Egyptian Arabic, so the cards mean something without a translation app.</sub><br/>
+      <sub><a href="https://github.com/Abdelrahman-Moataz/Tarot/releases/download/latest-apk/app-release.apk">APK</a> &middot; <a href="https://github.com/Abdelrahman-Moataz/Tarot">Code</a></sub>
     </td>
-    <td align="center" width="50%">
-      <a href="https://abdelrahman-moataz.github.io/Tarot/"><img src="https://img.shields.io/badge/Tarot-Web-7c3aed?style=for-the-badge&logo=flutter&logoColor=white" alt="Tarot"/></a><br/>
-      <sub><b>Seventy-eight cards with Egyptian Arabic readings and an AI spread.</b></sub><br/>
-      <sub><a href="https://github.com/Abdelrahman-Moataz/Tarot/releases/download/latest-apk/app-release.apk">APK</a> · <a href="https://github.com/Abdelrahman-Moataz/Tarot">Code</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="https://abdelrahman-moataz.github.io/super-geidi/"><img src="https://img.shields.io/badge/Super_Geidi-Play-478CBF?style=for-the-badge&logo=godotengine&logoColor=white" alt="Super Geidi"/></a><br/>
-      <sub><b>A Godot platformer drawn in code: 100 levels, Arabic interface.</b></sub><br/>
-      <sub><a href="https://github.com/Abdelrahman-Moataz/super-geidi/releases/latest">APK</a> · <a href="https://github.com/Abdelrahman-Moataz/super-geidi">Code</a></sub>
-    </td>
-    <td align="center" width="50%">
-      <a href="https://abdelrahman-moataz.github.io/fahem/"><img src="https://img.shields.io/badge/Fahem-Web-14b8a6?style=for-the-badge&logo=flutter&logoColor=white" alt="Fahem"/></a><br/>
-      <sub><b>Twenty everyday situations, three replies each, with what each one costs.</b></sub><br/>
-      <sub><a href="https://github.com/Abdelrahman-Moataz/fahem/releases/latest">APK</a> · <a href="https://github.com/Abdelrahman-Moataz/fahem">Code</a></sub>
+    <td align="center" width="50%" valign="top">
+      <a href="https://abdelrahman-moataz.github.io/super-geidi/"><img src="assets/apps/supergeidi.png" width="200" alt="Super Geidi: the Arabic title screen with the farmer and the start button"/></a><br/>
+      <b>Super Geidi</b> &middot; <sub>Play &middot; APK</sub><br/>
+      <sub>A hundred levels of platforming with an Arabic interface: pick a level, jump, and it saves where you stopped.</sub><br/>
+      <sub><a href="https://github.com/Abdelrahman-Moataz/super-geidi/releases/latest">APK</a> &middot; <a href="https://github.com/Abdelrahman-Moataz/super-geidi">Code</a></sub>
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <a href="https://github.com/Abdelrahman-Moataz/Bashraf/releases/latest"><img src="https://img.shields.io/badge/Bashraf-APK-b45309?style=for-the-badge&logo=android&logoColor=white" alt="Bashraf"/></a><br/>
-      <sub><b>A music player built like a printed record catalogue, offline tracks included.</b></sub><br/>
+    <td align="center" width="50%" valign="top">
+      <a href="https://github.com/Abdelrahman-Moataz/Bashraf/releases/latest"><img src="assets/apps/bashraf.png" width="200" alt="The Bashraf app icon"/></a><br/>
+      <b>Bashraf</b> &middot; <sub>APK</sub><br/>
+      <sub>Your own music library, browsed like a printed record catalogue and playing with no connection.</sub><br/>
       <sub><a href="https://github.com/Abdelrahman-Moataz/Bashraf">Code</a></sub>
     </td>
-    <td align="center" width="50%">
-      <a href="https://abdelrahman-moataz.github.io/qataf/"><img src="https://img.shields.io/badge/Qataf-Web-0f766e?style=for-the-badge&logo=python&logoColor=white" alt="Qataf"/></a><br/>
-      <sub><b>A link or a phrase in, Excel out: listing cards become an editable table.</b></sub><br/>
-      <sub><a href="https://github.com/Abdelrahman-Moataz/qataf">Code</a></sub>
+    <td align="center" width="50%" valign="top">
+      <a href="https://abdelrahman-moataz.github.io/wfm-coverage-agent/"><img src="assets/apps/coverage.png" width="200" alt="The coverage agent: peak requirement, shift hours, a coverage chart and the shift plan"/></a><br/>
+      <b>Coverage agent</b> &middot; <sub>Tool &middot; Web</sub><br/>
+      <sub>Work out how many people a shift actually needs, and see the gaps in the plan, without opening a spreadsheet.</sub><br/>
+      <sub><a href="https://github.com/Abdelrahman-Moataz/wfm-coverage-agent">Code</a></sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## 📱 Screens
-
-| Hams | EggQuest | KnowOthers | EggQuest, the aviary | SeedRoad, the idea check |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/Hams/main/docs/screenshots/story-ar.png" alt="A story playing in Hams: the night scene, the story title and the first lines" width="180" /> | <img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/4-game.png" alt="EggQuest gameplay" width="180" /> | <img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/KnowOthers/master/docs/screenshots/home.png" alt="KnowOthers home screen" width="180" /> | <img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/EggFlap-Level-Journey/main/docs/screenshots/7-roster.png" alt="EggQuest: the bird roster in the aviary" width="180" /> | <img src="https://raw.githubusercontent.com/Abdelrahman-Moataz/Ideaforge/flutter/flutter_app/docs/check.png" alt="SeedRoad idea check" width="180" /> |
-
----
-
 ## 📈 Contribution Activity
 
 <p align="center">
-  <a href="#how-the-numbers-on-this-page-are-counted"><img src="assets/metrics.svg" alt="Live snapshot: public repositories, contributions in the last year, stars and Dart repositories, counted from the GitHub API and rebuilt every night by GitHub Actions." /></a>
+  <img src="assets/metrics.svg" alt="A snapshot card: public repositories, contributions in the last year, stars and Dart repositories, counted from the GitHub API" />
 </p>
 
 <p align="center">
-  <img src="assets/snake.svg" alt="A gold snake crossing my GitHub contribution grid from 1 October 2026 and eating the squares as it passes" />
+  <img src="assets/activity.svg" alt="Contribution calendar for the last year: one square per day, darker where more contributions landed" />
 </p>
 
-<sub>The card is rebuilt by GitHub Actions every night from the GitHub API, and the gold snake eats the grid once per loop. Every square is a day since 1 October 2026. If either image fails to load, the counts are written out in [Counting](#how-the-numbers-on-this-page-are-counted) and the squares still show the days.</sub>
+<p align="center">
+  <img src="assets/snake.svg" alt="A gold snake crossing my contribution grid from 1 October 2026 and eating the squares as it passes" />
+</p>
+
+<sub>The card and the calendar are rebuilt by GitHub Actions every night from the GitHub API, and the gold snake eats the grid once per loop. The calendar is the same squares, one per day, before the snake gets to them. If an image fails to load, the counts are written out in [Counting](#how-the-numbers-on-this-page-are-counted).</sub>
 
 ---
 
@@ -176,7 +200,7 @@ I build apps that go to Android and the browser from the same code, and I keep t
 | 19 Dec 2026 | [Bashraf 1.13.0](https://github.com/Abdelrahman-Moataz/Bashraf/releases/tag/v1.13.0) |
 | 7 Dec 2026 | [EggQuest APK](https://github.com/Abdelrahman-Moataz/EggFlap-Level-Journey/releases/download/latest-apk/eggflap.apk) |
 
-Two more pieces that are not apps: a [coverage agent](https://abdelrahman-moataz.github.io/wfm-coverage-agent/) that works out staffing maths in the browser with no server behind it, and a [Qwen2.5-7B fine-tune](https://github.com/Abdelrahman-Moataz/qwen2.5-7b-prompt-engineering) for prompt engineering, weights on [Hugging Face](https://huggingface.co/escap-abdo/qwen2.5-7b-prompt-engineering-lora).
+Not apps: a [Qwen2.5-7B fine-tune](https://github.com/Abdelrahman-Moataz/qwen2.5-7b-prompt-engineering) for prompt engineering, weights on [Hugging Face](https://huggingface.co/escap-abdo/qwen2.5-7b-prompt-engineering-lora), and [OmniAgent](https://github.com/Abdelrahman-Moataz/Personal-Intelligence), a React and Gemini experiment whose hosted build is not loading at the moment.
 
 ---
 
@@ -184,13 +208,13 @@ Two more pieces that are not apps: a [coverage agent](https://abdelrahman-moataz
 
 | Measure | On 1 January 2027 | What it counts |
 | :--- | ---: | :--- |
-| Apps live on the web | 10 | A page I control that opens the app itself, checked for a working response that day |
+| Pages open in a browser | 9 | A page I control that opens the app or tool itself, checked for a working response that day |
 | Android builds | 7 | A release APK on this account's Releases pages |
 | Public repositories | 41 | The GitHub API, with forks excluded |
 | Dart repositories | 20 | The primary language GitHub reports for each repo |
 | Published model | 1 | Weights and model card on Hugging Face |
 
-The first four rows are counted by `scripts/gen_overview.py` from the GitHub API and the public contribution calendar, and the workflow in `.github/workflows/overview.yml` rewrites the card and the snake every night at 04:23 UTC.
+The first four rows are counted by `scripts/gen_overview.py` from the GitHub API and the public contribution calendar, and the workflow in `.github/workflows/overview.yml` rewrites the card, the calendar and the snake every night at 04:23 UTC.
 
 Stars, followers and download counts are left out of the design on purpose: at this size they say nothing about whether the apps work. The links are the evidence.
 
