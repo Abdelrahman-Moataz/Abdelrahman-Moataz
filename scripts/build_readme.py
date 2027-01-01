@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """Compose README.md in the Mervin Praison shape with Abdelrahman's content.
 
-Run from anywhere: python3 scripts/build_readme.py (rewrites README.md at the repo root).
-
 Every link here was opened and returned 200 on 1 January 2027, and every
 screenshot is a real capture of the app it sits under.
+
+Run from anywhere: python3 scripts/build_readme.py (rewrites README.md at the repo root).
 """
 import os
 
@@ -55,35 +55,37 @@ APPS = [
          text="A hundred levels of platforming with an Arabic interface: pick a level, jump, and it saves where you stopped.",
          links=[("APK", "https://github.com/Abdelrahman-Moataz/super-geidi/releases/latest"),
                 ("Code", "https://github.com/Abdelrahman-Moataz/super-geidi")]),
-    dict(name="Bashraf", kind="APK", img="bashraf",
-         alt="The Bashraf app icon",
-         href="https://github.com/Abdelrahman-Moataz/Bashraf/releases/latest",
-         text="Your own music library, browsed like a printed record catalogue and playing with no connection.",
-         links=[("Code", "https://github.com/Abdelrahman-Moataz/Bashraf")]),
     dict(name="Coverage agent", kind="Tool &middot; Web", img="coverage",
          alt="The coverage agent: peak requirement, shift hours, a coverage chart and the shift plan",
          href="https://abdelrahman-moataz.github.io/wfm-coverage-agent/",
-         text="Work out how many people a shift actually needs, and see the gaps in the plan, without opening a spreadsheet.",
+         text="Work out how many people a shift needs, and see the gaps in the plan.",
          links=[("Code", "https://github.com/Abdelrahman-Moataz/wfm-coverage-agent")]),
 ]
 
 
-def app_cell(app):
+def app_cell(app, span=False):
     links = ' &middot; '.join('<a href="%s">%s</a>' % (u, t) for t, u in app["links"])
+    width = 'colspan="2" width="100%"' if span else 'width="50%"'
     return (
-        '    <td align="center" width="50%%" valign="top">\n'
+        '    <td align="center" %s valign="top">\n'
         '      <a href="%s"><img src="assets/apps/%s.png" width="200" alt="%s"/></a><br/>\n'
         '      <b>%s</b> &middot; <sub>%s</sub><br/>\n'
         '      <sub>%s</sub><br/>\n'
         '      <sub>%s</sub>\n'
         '    </td>\n'
-        % (app["href"], app["img"], app["alt"], app["name"], app["kind"], app["text"], links))
+        % (width, app["href"], app["img"], app["alt"], app["name"], app["kind"], app["text"], links))
 
 
 def app_grid():
-    rows = []
-    for i in range(0, len(APPS), 2):
-        rows.append("  <tr>\n" + app_cell(APPS[i]) + app_cell(APPS[i + 1]) + "  </tr>")
+    """Two cards per row; a ninth card spans the last row instead of sitting alone."""
+    rows, i = [], 0
+    while i < len(APPS):
+        if i + 1 < len(APPS):
+            rows.append("  <tr>\n" + app_cell(APPS[i]) + app_cell(APPS[i + 1]) + "  </tr>")
+            i += 2
+        else:
+            rows.append("  <tr>\n" + app_cell(APPS[i], span=True) + "  </tr>")
+            i += 1
     return "<table>\n" + "\n".join(rows) + "\n</table>"
 
 
@@ -144,7 +146,7 @@ README = """![Abdelrahman Moataz, Flutter developer: one Dart codebase, an Andro
   <img src="https://img.shields.io/badge/Web-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web"/>
 </p>
 
-**TL;DR:** every app below is one Dart codebase built twice, an Android build and a web build. Nine of the ten open in a browser from this page; the tenth, Bashraf, is an Android app.
+**TL;DR:** every app below is one Dart codebase built twice, an Android build and a web build. All eight apps open in a browser from this page, and the ninth card is a staffing tool that runs the same way.
 
 * [Hams](https://abdelrahman-moataz.github.io/Hams/): a bedtime story in one tap, read aloud in Arabic or English.
 * [EggQuest](https://abdelrahman-moataz.github.io/EggFlap-Level-Journey/): 200 levels of flappy, playable in the browser with no account.
