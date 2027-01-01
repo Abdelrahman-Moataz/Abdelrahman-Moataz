@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Web-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web"/>
 </p>
 
-**TL;DR:** every app below is one Dart codebase built twice, an Android build and a web build. Nine of the ten open in a browser from this page; the tenth, Bashraf, is an Android app.
+**TL;DR:** every app below is one Dart codebase built twice, an Android build and a web build. All eight apps open in a browser from this page, and the ninth card is a staffing tool that runs the same way.
 
 * [Hams](https://abdelrahman-moataz.github.io/Hams/): a bedtime story in one tap, read aloud in Arabic or English.
 * [EggQuest](https://abdelrahman-moataz.github.io/EggFlap-Level-Journey/): 200 levels of flappy, playable in the browser with no account.
@@ -94,7 +94,7 @@ Three stars a level, a daily challenge that is the same run for everyone, an end
 
 ## 🚀 Apps
 
-9 apps and a staffing tool. The screenshot in each card is that app running, and the link under it goes to the app itself.
+8 apps and a staffing tool. The screenshot in each card is that app running, and the link under it goes to the app itself.
 
 <table>
   <tr>
@@ -154,16 +154,10 @@ Three stars a level, a daily challenge that is the same run for everyone, an end
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%" valign="top">
-      <a href="https://github.com/Abdelrahman-Moataz/Bashraf/releases/latest"><img src="assets/apps/bashraf.png" width="200" alt="The Bashraf app icon"/></a><br/>
-      <b>Bashraf</b> &middot; <sub>APK</sub><br/>
-      <sub>Your own music library, browsed like a printed record catalogue and playing with no connection.</sub><br/>
-      <sub><a href="https://github.com/Abdelrahman-Moataz/Bashraf">Code</a></sub>
-    </td>
-    <td align="center" width="50%" valign="top">
+    <td align="center" colspan="2" width="100%" valign="top">
       <a href="https://abdelrahman-moataz.github.io/wfm-coverage-agent/"><img src="assets/apps/coverage.png" width="200" alt="The coverage agent: peak requirement, shift hours, a coverage chart and the shift plan"/></a><br/>
       <b>Coverage agent</b> &middot; <sub>Tool &middot; Web</sub><br/>
-      <sub>Work out how many people a shift actually needs, and see the gaps in the plan, without opening a spreadsheet.</sub><br/>
+      <sub>Work out how many people a shift needs, and see the gaps in the plan.</sub><br/>
       <sub><a href="https://github.com/Abdelrahman-Moataz/wfm-coverage-agent">Code</a></sub>
     </td>
   </tr>
